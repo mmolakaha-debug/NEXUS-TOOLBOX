@@ -1,0 +1,15 @@
+{
+  "name": "nexus-toolbox",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A modular, local-first digital toolbox and everyday workspace.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
+  }
+}
