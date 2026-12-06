@@ -1,0 +1,15 @@
+{
+  "name": "NEXUS TOOLBOX",
+  "short_name": "NEXUS",
+  "description": "Your all-in-one digital workspace",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "icons": [
+    { "src": "/assets/nexus-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
