@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexus-toolbox-pages-v3";
+const CACHE_NAME = "nexus-toolbox-pages-v4";
 const BASE = new URL("./", self.location.href);
 const APP_SHELL = [
   new URL("./", BASE).href,
