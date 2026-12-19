@@ -1,10 +1,14 @@
-const CACHE_NAME = "nexus-toolbox-pages-v2";
+const CACHE_NAME = "nexus-toolbox-pages-v3";
 const BASE = new URL("./", self.location.href);
 const APP_SHELL = [
   new URL("./", BASE).href,
   new URL("./index.html", BASE).href,
   new URL("./manifest.json", BASE).href,
-  new URL("./assets/nexus-mark.svg", BASE).href
+  new URL("./assets/nexus-mark.svg", BASE).href,
+  new URL("./src/main.js", BASE).href,
+  new URL("./src/enhancements.js", BASE).href,
+  new URL("./src/storage.js", BASE).href,
+  new URL("./src/styles.css", BASE).href
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
