@@ -1,44 +1,36 @@
 # NEXUS TOOLBOX Roadmap
 
-This roadmap describes intended work. A feature is complete only after implementation and basic testing.
+A feature is complete only after implementation and basic validation.
 
-## Version 0.1 — Foundation
+## Foundation — implemented
+- [x] Responsive application shell and navigation.
+- [x] Quick Save for links and notes with local persistence, search and delete.
+- [x] Text Lab cleanup, counts, case conversion, font preview, Unicode styles and emoji picker.
+- [x] Media Lab image resize and PNG / JPG / WEBP export.
+- [x] Dev Lab JSON, Base64, UUID and HEX / RGB utilities.
+- [x] Persian RTL and English LTR interface switch.
+- [x] Local Quick Save backup export and restore.
+- [x] PWA manifest and service worker app-shell cache.
+- [x] Network Lab approximate, user-triggered download test.
+- [x] Experimental encrypted local notes vault.
 
-- [ ] Establish the responsive application shell and navigation.
-- [ ] Add global search UI and a consistent tool-card system.
-- [ ] Build Quick Save with local persistence for links and text notes.
-- [ ] Build Text Lab with useful text transformations and Persian helpers.
-- [ ] Build Media Lab with basic image operations supported by the browser.
-- [ ] Add empty, loading, success, and error states.
-- [ ] Test desktop and mobile layouts.
-- [ ] Add basic accessibility and keyboard navigation.
+## Next — planned
+- [ ] Quick Save folders, tags, favorites, and richer filtering.
+- [ ] Media Lab crop, rotate, compression controls, SVG handling, and batch processing.
+- [ ] App Lab: QR generation, file metadata, and safe file utilities.
+- [ ] Media Hub with permitted previews and watch-list organization.
+- [ ] Network Lab upload test, history, and more reliable diagnostics.
+- [ ] Accessibility, localization completeness, and desktop/mobile interaction testing.
 
-## Version 0.2 — More utilities
-
-- [ ] Add Dev Lab utilities (JSON, Base64, UUID, colors, URL helpers).
-- [ ] Improve Quick Save with folders, tags, favorites, and filtering.
-- [ ] Add import/export and user-controlled local backups.
-- [ ] Add a settings area and theme preferences.
-
-## Version 0.3 — Offline and installability
-
-- [ ] Add a web app manifest and app icons.
-- [ ] Add a service worker with a deliberate cache strategy.
-- [ ] Verify install and offline behavior on supported browsers.
-- [ ] Document storage limits and browser-specific behavior.
-
-## Later milestones
-
-- [ ] Explore Network Lab features that are technically reliable in browsers.
-- [ ] Design and threat-model Private Vault before storing sensitive material.
-- [ ] Add Media Hub integrations only where official APIs and permissions allow.
-- [ ] Evaluate an optional backend and account-based cloud sync.
-- [ ] Define sync conflict handling, deletion behavior, and backup/restore.
+## Cloud and security — requires separate design
+- [ ] Optional cloud sync and accounts.
+- [ ] Cross-device storage and conflict resolution.
+- [ ] Review Private Vault threat model and key management before treating it as suitable for sensitive data.
+- [ ] Backup / restore strategy for encrypted vault data.
 
 ## Release checklist
-
-- [ ] No placeholder control presented as a working feature.
-- [ ] No secrets or private user data committed.
 - [ ] Production build succeeds.
-- [ ] Main flows tested on desktop and mobile.
+- [ ] Main flows tested on desktop and mobile browsers.
+- [ ] Offline install behavior verified on supported browsers.
+- [ ] No placeholder control presented as a working feature.
 - [ ] Known limitations documented.
