@@ -1,4 +1,5 @@
 import { loadState, saveState } from "./storage.js";
+import "./enhancements.js";
 
 const state = loadState();
 let activePage = "overview";
