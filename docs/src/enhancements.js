@@ -34,6 +34,19 @@ function backups(){
  $("#nx-import-file").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!parsed||!Array.isArray(parsed.links))throw Error("Invalid backup");if(!confirm("Replace current Quick Save data with this backup?"))return;localStorage.setItem("nexus-toolbox-v1",JSON.stringify({links:parsed.links,settings:parsed.settings||{}}));location.reload()}catch{$("#nx-backup-status").textContent="Could not import: this file is not a valid NEXUS backup."}};
 }
 
-function run(){const app=$("#app");if(!app)return;const a=$(".top-actions");if(a&&!$("#nexus-language")){const b=document.createElement("button");b.id="nexus-language";b.className="secondary-button";b.textContent=lang()==="fa"?"EN":"فا";b.onclick=()=>{localStorage.setItem(LANG_KEY,lang()==="fa"?"en":"fa");location.reload()};a.prepend(b)}if(lang()==="en")translate(app);document.documentElement.lang=lang();document.documentElement.dir=lang()==="fa"?"rtl":"ltr";document.body.classList.toggle("nexus-ltr",lang()==="en");const page=$(".nav-item.active")?.dataset.page;if(page==="text")textTools();if(page==="network")network();if(page==="vault")vault();if(page==="settings")backups()}
-function start(){const app=$("#app");if(!app)return;new MutationObserver(()=>queueMicrotask(run)).observe(app,{childList:true,subtree:true});run()}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+function apply(page){
+ const app=$("#app");if(!app)return;
+ const a=$(".top-actions");
+ if(a&&!$("#nexus-language")){
+  const b=document.createElement("button");b.id="nexus-language";b.className="secondary-button";b.textContent=lang()==="fa"?"EN":"فا";
+  b.addEventListener("click",()=>{localStorage.setItem(LANG_KEY,lang()==="fa"?"en":"fa");location.reload()});a.prepend(b);
+ }
+ if(lang()==="en")translate(app);
+ document.documentElement.lang=lang();document.documentElement.dir=lang()==="fa"?"rtl":"ltr";
+ document.body.classList.toggle("nexus-ltr",lang()==="en");
+ if(page==="text")textTools();
+ if(page==="network")network();
+ if(page==="vault")vault();
+ if(page==="settings")backups();
+}
+window.NexusEnhancements={apply};
