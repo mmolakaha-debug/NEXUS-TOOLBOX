@@ -16,8 +16,8 @@ const navItems = [
   { id: "text", label: "آزمایشگاه متن", group: "ابزارها" },
   { id: "media", label: "آزمایشگاه تصویر", group: "ابزارها" },
   { id: "dev", label: "ابزار توسعه‌دهنده", group: "ابزارها" },
-  { id: "network", label: "آزمایشگاه شبکه", group: "ابزارها", soon: true },
-  { id: "vault", label: "گاوصندوق خصوصی", group: "شخصی", soon: true },
+  { id: "network", label: "آزمایشگاه شبکه", group: "ابزارها" },
+  { id: "vault", label: "گاوصندوق خصوصی", group: "شخصی" },
   { id: "settings", label: "تنظیمات", group: "شخصی" },
 ];
 
@@ -215,6 +215,7 @@ function render() {
   if (activePage === "media") bindMedia();
   if (activePage === "dev") bindDev();
   if (activePage === "settings") bindSettings();
+  window.NexusEnhancements?.apply(activePage);
 }
 
 function bindCommon() {
